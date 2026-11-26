@@ -9,7 +9,12 @@ const webpages = {
     'SpecCon-SuppDocs': 'https://www.monash.edu/students/admin/assessments/extensions-special-consideration/documents',
     'DeferExam': 'https://www.monash.edu/students/admin/assessments/extensions-special-consideration/defer',
     'Intermission': 'https://www.monash.edu/students/admin/enrolments/change/intermission',
-    'CompassionateComplettingDocs': 'https://www.monash.edu/students/admin/enrolments/change/documents'
+    'CompassionateCompellingDocs': 'https://www.monash.edu/students/admin/enrolments/change/documents',
+    'CounsellingAppointments': 'https://www.monash.edu/students/support/health/counselling/appointments',
+    'MedicalAppointments': 'https://www.monash.edu/students/support/health/medical/appointments',
+    'EmergencyMedicalContacts': 'https://www.monash.edu/students/support/health/medical/emergency-contacts',
+    'EmergencyCounsellingContacts': 'https://www.monash.edu/students/support/health/mental-health/resources/after-hours-contacts',
+    'DSS-Accomodations': 'https://www.monash.edu/students/support/disability/services'
 }
 
 const getWebpagePath = id => path.join(import.meta.dirname, 'webpages', `${id}.html`)
