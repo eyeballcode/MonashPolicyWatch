@@ -31,8 +31,7 @@ This procedure applies to all Monash University staff, students and assessment i
 `, 'Text did not include the spec con procedure text')
 
         expect(text).to.include(`Applying for special consideration
-2.11. Eligible students must submit an application and supporting documentation via the special consideration application form as soon as
-possible, but no later than 11.55pm (time zone of the unit location) on the due date of the affected assessment task.
+2.11. Eligible students must submit an application and supporting documentation via the special consideration application form as soon as possible, but no later than 11.55pm (time zone of the unit location) on the due date of the affected assessment task.
 `, 'Text did not include the spec con procedure text')
     })
 
@@ -95,5 +94,20 @@ possible, but no later than 11.55pm (time zone of the unit location) on the due 
         const diff = await new PolicyPDF(sc81, procedureName).diff(new PolicyPDF(sc83, procedureName))
         expect(diff).to.include('-pharmacist or psychologist). This includes video consultations')
         expect(diff).to.include('+pharmacist or psychologist). This includes video/phone')
+    })
+
+    it("Recombines sentences broken across lines", async () => {
+        const fees32 = await fs.readFile(path.join(import.meta.dirname, 'res', 'StudentFees-3.2.pdf'))
+        const text = await new PolicyPDF(fees32, procedureName).getText()
+
+        expect(text).to.include('1.6. Monash will only issue the Confirmation of Enrolment (CoE) once payment is received, which may delay the student visa application and approval process.')
+    })
+
+    it("Does not flag changes in line breacks", async () => {
+        const fees32 = await fs.readFile(path.join(import.meta.dirname, 'res', 'StudentFees-3.2.pdf'))
+        const fees40 = await fs.readFile(path.join(import.meta.dirname, 'res', 'StudentFees-4.0.pdf'))
+
+        const diff = await new PolicyPDF(fees40, procedureName).diff(new PolicyPDF(fees32, procedureName))
+        expect(diff).not.to.match(/^[+-]1\.6\. Monash will only issue the Confirmation of Enrolment \(CoE\) once payment is received/)
     })
 })
