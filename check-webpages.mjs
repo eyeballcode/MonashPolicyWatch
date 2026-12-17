@@ -14,7 +14,28 @@ const webpages = {
     'MedicalAppointments': 'https://www.monash.edu/students/support/health/medical/appointments',
     'EmergencyMedicalContacts': 'https://www.monash.edu/students/support/health/medical/emergency-contacts',
     'EmergencyCounsellingContacts': 'https://www.monash.edu/students/support/health/mental-health/resources/after-hours-contacts',
-    'DSS-Accomodations': 'https://www.monash.edu/students/support/disability/services'
+    'DSS-Accomodations': 'https://www.monash.edu/students/support/disability/services',
+    'SuppAssessments': 'https://www.monash.edu/students/admin/assessments/supplementary',
+    'AssessmentFeedback': 'https://www.monash.edu/students/admin/assessments/results/feedback',
+    'AssessmentFeedback-MADA': 'https://www.monash.edu/mada/current-students/academic-support/assessment-feedback',
+    'AssessmentFeedback-BusEco': 'https://www.monash.edu/business/current-students/assessments-exams-and-results/assessment-feedback',
+    'AssessmentFeedback-Eng': 'https://www.monash.edu/engineering/current-students/enrolment-and-re-enrolment/course-information/assessment-and-scheduled-final-assessment/final-assessment-performance-and-feedback',
+    'AssessmentFeedback-FIT': 'https://www.monash.edu/it/current-students/resources/assessment-feedback',
+    'AssessmentFeedback-Law': 'https://www.monash.edu/law/current-students/assessments/exam-feedback-procedure',
+    'Enrolment-ReenrolDates': 'https://www.monash.edu/students/admin/enrolments/re-enrol/coursework',
+    'Enrolment-FailedUnits': 'https://www.monash.edu/students/admin/enrolments/change/failed-withheld-invalid-units',
+    'Reenrolment-MADA': 'https://www.monash.edu/mada/current-students/planning-your-course/re-enrolment',
+    'Reenrolment-Arts': 'https://www.monash.edu/arts/current-students/re-enrolment-information',
+    'Reenrolment-BusEco': 'https://www.monash.edu/business/current-students/course-advice-and-planning',
+    'Reenrolment-Edu': 'https://www.monash.edu/education/students/courses/units',
+    'Reenrolment-Eng': 'https://www.monash.edu/engineering/current-students/enrolment-and-re-enrolment/how-to-enrol-and-re-enrol/re-enrolment-information-for-current-students',
+    'Reenrolment-FIT': 'https://www.monash.edu/it/current-students/courses/re-enrolment',
+    'Reenrolment-FIT-Changes': 'https://www.monash.edu/it/current-students/courses/re-enrolment/undergraduate',
+    'Reenrolment-Law': 'https://www.monash.edu/law/current-students/resources/enrolments/re-enrolment-ug-pg',
+    'Reenrolment-MNHS': 'https://www.monash.edu/medicine/study/student-services/enrolments/reenrolments',
+    'Reenrolment-Pharma': 'https://www.monash.edu/pharm/students/admin/reenrolment',
+    'Reenrolment-Sci': 'https://www.monash.edu/science/current-students/manage-your-science-studies',
+    
 }
 
 const getWebpagePath = id => path.join(import.meta.dirname, 'webpages', `${id}.html`)
@@ -31,7 +52,10 @@ const writeWebpage = async (id, data) => {
     } catch (e) { return null }
 }
 
-export const getWebpageChanges = async () => (await Promise.all(Object.keys(webpages).map(async webpageID => {
+const sleep = time => new Promise(r => setTimeout(r, time))
+
+export const getWebpageChanges = async () => (await Promise.all(Object.keys(webpages).map(async (webpageID, i) => {
+    await sleep(i * 500)
     const currentData = await readWebpage(webpageID)
     const latestData = await (await fetch(`${webpages[webpageID]}`)).text()
 
