@@ -35,7 +35,18 @@ const webpages = {
     'Reenrolment-MNHS': 'https://www.monash.edu/medicine/study/student-services/enrolments/reenrolments',
     'Reenrolment-Pharma': 'https://www.monash.edu/pharm/students/admin/reenrolment',
     'Reenrolment-Sci': 'https://www.monash.edu/science/current-students/manage-your-science-studies',
-    
+
+    'AcBoard-Committees': 'https://www.monash.edu/about/governance/academicboard/accordion-content/standing-committees',
+
+    'Parking-FAQs': 'https://www.monash.edu/about/our-locations/transport-parking/parking/infringements/parking-infringement-faqs',
+    'Parking-Rules': 'https://www.monash.edu/about/our-locations/transport-parking/parking/parking-rules',
+    'Parking-StaffStudents': 'https://www.monash.edu/about/our-locations/transport-parking/parking/staff-and-students',
+
+    'Transport-ShuttleBus': 'https://www.monash.edu/about/our-locations/transport-parking/shuttle-bus',
+
+    'SafetySecurity-bSafe': 'https://www.monash.edu/about/safety-security/bsafe-app',
+    'SafetySecurity-Care': 'https://www.monash.edu/about/safety-security/care-service',
+    'SafetySecurity-SCU': 'https://www.monash.edu/about/safety-security/safer-community-unit'
 }
 
 const getWebpagePath = id => path.join(import.meta.dirname, 'webpages', `${id}.html`)
